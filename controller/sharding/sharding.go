@@ -222,7 +222,8 @@ func createConsistentHashingWithBoundLoads(replicas int, getCluster clusterAcces
 		}
 		shardIndexedByCluster[c.ID], err = strconv.Atoi(clusterIndex)
 		if err != nil {
-			log.Errorf("Consistent Hashing was supposed to return a shard index but it returned %d", err)
+			log.Errorf("Consistent Hashing returned a non-integer shard index %q for cluster %s: %v", clusterIndex, c.ID, err)
+			continue
 		}
 		numApps, ok := appDistribution[c.Server]
 		if !ok {
